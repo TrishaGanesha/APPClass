@@ -51,10 +51,3 @@ print("\n file copied successfully as copy_image.jpg,total chunks copied:",chunk
 
 #byte Streaming,serailization,deserialization,marshalling,unmarshalling,picle module
 
-import shutil
-shutil.copy2("image.jpg","copy_image2.jpg") #copy with metadata
-shutil.copy("image.jpg","copy_image3.jpg") #copy without metadata
-
-shutil.copytree("source_folder","destination_folder") #copy entire folder and its contents
-shutil.move("source_file.txt","destination_folder") #move file to a different location,if the source is already in the destination folder, it will override and will not create a new file,if the source is not in the destination folder, it will move the file to the destination folder and create a new file with the same name
-shutil.rmtree("folder_to_delete") #delete entire folder and its contents
