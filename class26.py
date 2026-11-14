@@ -6,6 +6,9 @@
 #it should start wiht test_ example     
 #example of a test case
 import unittest
+
+import pytest
+from sympy import python
 class TestStringMethods(unittest.TestCase):
     def test_upper(self):
         self.assertEqual('foo'.upper(), 'FOO')
@@ -77,3 +80,34 @@ def test_method(mock_class):
     # assert that the result is as expected
     assert result == 'expected value'
 #test automation=process of automating the execution of tests and the comparison of actual results with expected results,which can help to improve the efficiency and effectiveness of the testing process,reduce the time and effort required for manual testing, and increase the coverage and reliability of the tests
+
+
+#pytest=popular testing framework for python,provides a simple and easy-to-use syntax for writing tests,as well as a rich set of features for test discovery,fixtures,parameterization, and reporting
+#more flexible and powerful than unittest,allows you to write tests in a more concise and expressive way,with less boilerplate code and more advanced features such as fixtures,parameterization, and plugins
+#python -m pip install pytest
+#will not use assert built in ,only using assert command,pytest will automatically discover and run all the test cases in the specified directory or file, and generate a report of the test results
+
+#test discovery=process of automatically finding and running test cases in a codebase,which can help to improve the efficiency and effectiveness of the testing process,reduce the time and effort required for manual testing, and increase the coverage and reliability of the tests
+#file name test_*.py or *_test.py, test class name Test*, test method name test_*
+#only pytest is used to run all pytest test cases in a directory or file,unittest requires a test suite to be created and run explicitly
+#one file pytest -v tests/test_student.py 
+#one test pytest -v tests/test_student.py::test_student_name 
+#one specific test class pytest -v tests/test_student.py::TestStudent::test_student_name
+
+
+#pytest fixtures=used to provide a fixed baseline upon which tests can reliably and repeatedly execute,allowing you to set up and tear down test data or resources in a consistent and reusable way,which can help to improve the efficiency and effectiveness of the testing process,reduce the time and effort required for manual testing, and increase the coverage and reliability of the tests
+#decorated with @pytest.fixture,can be used to provide test data or resources to multiple test cases,allowing you to avoid duplicating setup and teardown code in each test case,which can help to improve the maintainability and readability of the tests
+
+
+#pytest parameterization=used to run the same test case with different input values or configurations,allowing you to test a wider range of scenarios and edge cases without duplicating code,which can help to improve the efficiency and effectiveness of the testing process,reduce the time and effort required for manual testing, and increase the coverage and reliability of the tests
+@pytest.mark.parametrize("input,expected", [(1, 2), (2, 3), (3, 4)])
+def test_increment(input, expected):
+    assert increment(input) == expected
+#marker slow,parameterized,smooke
+#markers=used to categorize or label test cases based on their characteristics or requirements,allowing you to selectively run or skip tests based on their markers,which can help to improve the efficiency and effectiveness of the testing process,reduce the time and effort required for manual testing, and increase the coverage and reliability of the tests
+#custom markers can be defined using the @pytest.mark decorator,which can be used to mark
+
+#smook is a type of marker that is used to indicate that a test case is a smoke test,which is a type of test that is designed to quickly verify that the basic functionality of a system or application is working as expected,without performing a full regression test
+#smook if labeled to 2 in 10 ,only 2 will be executed,pytest -m smook
+#slow is a type of marker that is used to indicate that a test case is a slow test,which is a type of test that takes a long time to execute and may require significant resources or setup,pytest -m slow
+#if slow is labeled to 2 in 10 ,only 2 will be executed,pytest -m slow
