@@ -46,3 +46,32 @@ with open("result1.csv","r",newline="",encoding="utf-8") as file:
         if marks>90:
            print(i["rollno"],i["name"])
 #---------------------------------JSON CSV-----------------------------------------
+
+#Data Preprocessing
+#problems
+#missing values
+# duplicate records
+# invalid numbers
+# out of range marks
+# incosistence case,apply upper() or lower()
+# missing col
+
+# import csv 
+# import json
+# students=[[]]
+# fields=[]
+# with 
+# writer=csv.DictWriter
+# writerows
+
+# cleaned_student=[]
+# seen_roll_numbers=set()
+# with open("r")
+# :reader=csv.DictReader()
+# for 
+# rollno=(row["rollno"])or"").strip()
+# if not roll_no or not name:
+#     continue
+# if rollno in seen_roll_numbers:
+#     print("duplicate")
+#     continue

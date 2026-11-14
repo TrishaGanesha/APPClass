@@ -1,8 +1,0 @@
-ID: 1
-Name: f
-Age: 23
-
-ID: 2
-Name: 34
-Age: 21
-

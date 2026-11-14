@@ -62,11 +62,11 @@ import os
 
 
 #rename a directory,no duplicate of original is created
-if os.path.isdir("College"):
-    os.rename("College","NewRecord")
-    print("Directory renamed")
-else:
-    print("oldrecords directory does not exits")
+# if os.path.isdir("College"):
+#     os.rename("College","NewRecord")
+#     print("Directory renamed")
+# else:
+#     print("oldrecords directory does not exits")
 #Directory renamed
 
 # folder="College"
@@ -172,13 +172,13 @@ from pathlib import Path
 # Absolute path: C:\APPClass\MCA_Projects
 
 
-# file=Path("Colleg/MCA/marks.png.csv")
-# print("File",file)
-# print("File name:",file.name)
-# print("File extension",file.suffix)
-# print("Multiple file extension",file.suffixes)
-# print("Immediate directory",file.parent)
-# print("Next immedate directory",file.parent.parent)
+file=Path("Colleg/MCA/marks.png.csv")
+print("File",file)
+print("File name:",file.name)
+print("File extension",file.suffix)
+print("Multiple file extension",file.suffixes)
+print("Immediate directory",file.parent)
+print("Next immedate directory",file.parent.parent)
 
 # File Colleg\MCA\marks.png.csv
 # File name: marks.png.csv
