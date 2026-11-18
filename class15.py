@@ -32,17 +32,17 @@ print(D.mro())
 # format
 
 #oject representation=__str__(),__repr__()
-# class research:
-#     def __init__(self,title,author):
-#         self.title=title
-#         self.author=author
-#     def __str__(self):
-#         return f"{self.title}-{self.author}"
-#     def __repr__(self):
-#         return f"RPf("{self,title}")
-# paper=research("a","b")
-# print(paper)#__str__ is called,first init
-# print(repr(paper))
+class research:
+    def __init__(self,title,author):
+        self.title=title
+        self.author=author
+    def __str__(self):
+        return f"{self.title}-{self.author}"
+    def __repr__(self):
+        return f"RPf{self.title}"
+paper=research("a","b")
+print(paper)#__str__ is called,first init
+print(repr(paper))
 
 class lib:
     def __init__(self,book):
