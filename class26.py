@@ -103,11 +103,19 @@ def test_method(mock_class):
 @pytest.mark.parametrize("input,expected", [(1, 2), (2, 3), (3, 4)])
 def test_increment(input, expected):
     assert increment(input) == expected
-#marker slow,parameterized,smooke
+#marker slow,parameterized,smoke
 #markers=used to categorize or label test cases based on their characteristics or requirements,allowing you to selectively run or skip tests based on their markers,which can help to improve the efficiency and effectiveness of the testing process,reduce the time and effort required for manual testing, and increase the coverage and reliability of the tests
 #custom markers can be defined using the @pytest.mark decorator,which can be used to mark
 
-#smook is a type of marker that is used to indicate that a test case is a smoke test,which is a type of test that is designed to quickly verify that the basic functionality of a system or application is working as expected,without performing a full regression test
-#smook if labeled to 2 in 10 ,only 2 will be executed,pytest -m smook
+#smoke is a type of marker that is used to indicate that a test case is a smoke test,which is a type of test that is designed to quickly verify that the basic functionality of a system or application is working as expected,without performing a full regression test
+#smoke if labeled to 2 in 10 ,only 2 will be executed,pytest -m smoke
 #slow is a type of marker that is used to indicate that a test case is a slow test,which is a type of test that takes a long time to execute and may require significant resources or setup,pytest -m slow
 #if slow is labeled to 2 in 10 ,only 2 will be executed,pytest -m slow
+
+# separate file pytest.ini is used to define custom markers and their descriptions,which can help to improve the maintainability and readability of the tests,as well as provide documentation for other developers who may be working on the same codebase
+# [pytest]
+# markers =
+#     smoke: a smoke test
+#     slow: a slow test
+#     integration: an integration test
+#     skip: a test that should be skipped

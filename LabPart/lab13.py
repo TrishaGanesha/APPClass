@@ -1,4 +1,4 @@
-# #copy a file
+ # #copy a file
 # import shutil
 # shutil.copy("attendence.txt","marks_backup.txt")
 # shutil.copy2("errorInfo.txt","marks_errorInfo.txt")
