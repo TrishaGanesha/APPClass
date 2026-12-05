@@ -1,2 +1,0 @@
-1,a,cs,90
-2,"C:\Program Files\Python314\python.exe" c:/APPClass/lab5.py,2,2

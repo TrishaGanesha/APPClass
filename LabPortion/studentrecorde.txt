@@ -1,2 +1,0 @@
-Anu,"C:\Program Files\Python314\python.exe" c:/APPClass/assignmentfun.py,2,d
-s,d,f,d

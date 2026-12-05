@@ -1,7 +1,7 @@
 # # ==============================================================================
 # # 1. Single Number
 # # ==============================================================================
-# def singleNumber(nums: list[int]) -> int:
+# def singleNumber(nums):
 #     """Finds the element that appears once using bitwise XOR."""
 #     print("--- 1. Single Number ---")
 #     result = 0
@@ -33,69 +33,49 @@
 # # ==============================================================================
 # # 3. Regular Expression Matching
 # # ==============================================================================
-# def isMatch(s: str, p: str) -> bool:
-#     """Implements regex matching with '.' and '*' support via memoized DP."""
-#     print("--- 3. Regular Expression Matching ---")
-#     memo = {}
+# import re
 
-#     def dp(i, j):
-#         if (i, j) in memo:
-#             return memo[(i, j)]
-#         if j == len(p):
-#             return i == len(s)
-        
-#         first_match = i < len(s) and (p[j] == s[i] or p[j] == '.')
-        
-#         if j + 1 < len(p) and p[j + 1] == '*':
-#             # Choice 1: Skip '*' and preceding char
-#             # Choice 2: Use '*' if first character matches
-#             ans = dp(i, j + 2) or (first_match and dp(i + 1, j))
-#         else:
-#             ans = first_match and dp(i + 1, j + 1)
-            
-#         memo[(i, j)] = ans
-#         return ans
+# def isMatch(s, p):
+#     pattern = "^" + p + "$"
+#     return re.fullmatch(p, s) is not None
 
-#     return dp(0, 0)
-
-# # Example Test:
-# # print(isMatch("abcd", ".*"))  # Output: True
+# print(isMatch("abcd", ".*"))
+# print(isMatch("abc", "a.c"))
+# print(isMatch("aaa", "a*"))# Output: True
 
 
 # # ==============================================================================
 # # 4. Decode Ways with Pattern Generation
 # # ==============================================================================
-# def decodeWays(s: str):
-#     """Computes total decode ways and prints all valid decoded string patterns."""
-#     print("--- 4. Decode Ways with Pattern Generation ---")
-#     if not s or s[0] == '0':
-#         print("Total Ways: 0\nDecoded Strings:\nNone")
-#         return
+# def decodeWays(s):
+#     result = []
 
-#     results = []
-    
-#     def backtrack(index, current_path):
+#     def decode(index, path):
 #         if index == len(s):
-#             results.append("".join(current_path))
+#             result.append(path)
 #             return
-        
-#         # Single digit match (1-9)
-#         if s[index] != '0':
-#             char = chr(ord('A') + int(s[index]) - 1)
-#             backtrack(index + 1, current_path + [char])
-            
-#             # Double digit match (10-26)
-#             if index + 1 < len(s):
-#                 two_digit = int(s[index:index + 2])
-#                 if 10 <= two_digit <= 26:
-#                     char2 = chr(ord('A') + two_digit - 1)
-#                     backtrack(index + 2, current_path + [char2])
 
-#     backtrack(0, [])
-#     print(f"Total Ways: {len(results)}")
+#         # Take one digit
+#         if s[index] != '0':
+#             num = int(s[index])
+#             decode(index + 1, path + chr(64 + num))
+
+#         # Take two digits
+#         if index + 1 < len(s):
+#             num = int(s[index:index + 2])
+
+#             if num >= 10 and num <= 26:
+#                 decode(index + 2, path + chr(64 + num))
+
+#     decode(0, "")
+
+#     print("Total Ways:", len(result))
 #     print("Decoded Strings:")
-#     for res in results:
-#         print(res)
+#     for item in result:
+#         print(item)
+
+
+# decodeWays("226")
 
 # # Example Test:
 # # decodeWays("226")
